@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cor para Daltonismo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fa;
+      color: #2c3e50;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+    main {
+      max-width: 1000px;
+      width: 100%;
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgb(44 62 80 / 0.15);
+      flex-grow: 1;
+    }
+    h1 {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    nav button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      background: #ecf0f1;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    nav button.active {
+      background: #2980b9;
+      color: white;
+    }
+    section {
+      display: none;
+    }
+    section.active {
+      display: block;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #7f8c8d;
+      text-align: center;
+    }
+    /* Estilos do Quiz */
+    #quiz {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .quiz-item {
+      flex: 1 1 220px;
+      text-align: center;
+    }
+    .quiz-item img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1.5px solid #ccc;
+      box-shadow: 0 4px 8px rgb(0 0 0 / 0.1);
+      margin-bottom: 8px;
+    }
+    select {
+      width: 100%;
+      max-width: 150px;
+      padding: 8px 10px;
+      font-size: 1rem;
+      border: 1.8px solid #bdc3c7;
+      border-radius: 8px;
+      outline-offset: 2px;
+      cursor: pointer;
+    }
+    #btnResultado {
+      padding: 12px 20px;
+      font-size: 1rem;
+      background-color: #2980b9;
+      border: none;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgb(41 128 185 / 0.3);
+      transition: background-color 0.3s ease;
+    }
+    #btnResultado:hover {
+      background-color: #1c6395;
+    }
+    /* Estilos Visualizar Cores */
+    .color-box {
+      width: 180px;
+      background: #ecf0f1;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .color {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 8px;
+      border-radius: 8px;
+      border: 1.5px solid #bdc3c7;
+    }
+    small {
+      font-weight: 600;
+      color: #34495e;
+    }
+    .color + div {
+      margin-bottom: 10px;
+    }
+    /* Correção de Imagem */
+    #imagem label, #imagem select, #imagem input, #imagem button {
+      display: block;
+      margin: 12px auto 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      max-width: 300px;
+      width: 100%;
+    }
+    #imagem select, #imagem input {
+      padding: 10px;
+      border: 1.8px solid #bdc3c7;
+      border-radius: 8px;
+      cursor: pointer;
+      outline-offset: 2px;
+    }
+    #btnProcessar {
+      padding: 12px 20px;
+      font-size: 1rem;
+      background-color: #2980b9;
+      border: none;
+      color: white;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgb(41 128 185 / 0.3);
+      transition: background-color 0.3s ease;
+      max-width: 300px;
+      margin-top: 20px;
+    }
+    #btnProcessar[disabled] {
+      background-color: #7f8c8d;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    #btnProcessar:hover:not([disabled]) {
+      background-color: #1c6395;
+    }
+    #imagem .canvas-container {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    #imagem .canvas-wrapper {
+      text-align: center;
+      flex: 1 1 300px;
+    }
+    #imagem canvas {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1.5px solid #ccc;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Cor para Daltonismo</h1>
+
+  <nav>
+    <button data-tab="teste" class="active">Teste de Daltonismo</button>
+    <button data-tab="cores">Visualizar Cores</button>
+    <button data-tab="imagem">Corrigir Imagem</button>
+  </nav>
+
+  <!-- Aba Teste -->
+  <section id="teste" class="active">
+    <p>Responda as perguntas selecionando o número que você vê em cada imagem:</p>
+
+    <div id="quiz">
+      <div class="quiz-item">
+        <img src="ishihara1.jpg" alt="Placa Ishihara 1" />
+        <label for="q1">Número na imagem 1:</label>
+        <select id="q1">
+          <option value="">-- Escolha --</option>
+          <option value="12">12</option>
+          <option value="8">8</option>
+          <option value="6">6</option>
+          <option value="29">29</option>
+        </select>
+      </div>
+
+      <div class="quiz-item">
+        <img src="ishihara2.jpg" alt="Placa Ishihara 2" />
+        <label for="q2">Número na imagem 2:</label>
+        <select id="q2">
+          <option value="">-- Escolha --</option>
+          <option value="6">6</option>
+          <option value="15">15</option>
+          <option value="45">45</option>
+          <option value="7">7</option>
+        </select>
+      </div>
+
+      <div class="quiz-item">
+        <img src="ishihara3.jpg" alt="Placa Ishihara 3" />
+        <label for="q3">Número na imagem 3:</label>
+        <select id="q3">
+          <option value="">-- Escolha --</option>
+          <option value="26">26</option>
+          <option value="42">42</option>
+          <option value="5">5</option>
+          <option value="2">2</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="btnResultado" type="button">Ver Resultado</button>
+
+    <p id="resultado" style="margin-top: 20px; font-weight: 600;"></p>
+  </section>
+
+  <!-- Aba Visualizar Cores -->
+  <section id="cores">
+    <p>Veja as cores principais e como elas aparecem para cada tipo de daltonismo:</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+      <div class="color-box">
+        <div class="color" style="background: #e74c3c;"></div>
+        <p>Vermelho (#e74c3c)</p>
+        <div>
+          <small><b>Protanopia:</b></small>
+          <div class="color protanopia" style="background:#a0403a;"></div>
+        </div>
+        <div>
+          <small><b>Deuteranopia:</b></small>
+          <div class="color deuteranopia" style="background:#a03a3a;"></div>
+        </div>
+        <div>
+          <small><b>Tritanopia:</b></small>
+          <div class="color tritanopia" style="background:#e74c3c;"></div>
+        </div>
+      </div>
+
+      <div class="color-box">
+        <div class="color" style="background: #27ae60;"></div>
+        <p>Verde (#27ae60)</p>
+        <div>
+          <small><b>Protanopia:</b></small>
+          <div class="color protanopia" style="background:#2b6b35;"></div>
+        </div>
+        <div>
+          <small><b>Deuteranopia:</b></small>
+          <div class="color deuteranopia" style="background:#577b57;"></div>
+        </div>
+        <div>
+          <small><b>Tritanopia:</b></small>
+          <div class="color tritanopia" style="background:#27ae60;"></div>
+        </div>
+      </div>
+
+      <div class="color-box">
+        <div class="color" style="background: #2980b9;"></div>
+        <p>Azul (#2980b9)</p>
+        <div>
+          <small><b>Protanopia:</b></small>
+          <div class="color protanopia" style="background:#2f5d89;"></div>
+        </div>
+        <div>
+          <small><b>Deuteranopia:</b></small>
+          <div class="color deuteranopia" style="background:#2f5d89;"></div>
+        </div>
+        <div>
+          <small><b>Tritanopia:</b></small>
+          <div class="color tritanopia" style="background:#5f8db9;"></div>
+        </div>
+      </div>
+
+      <div class="color-box">
+        <div class="color" style="background: #f1c40f;"></div>
+        <p>Amarelo (#f1c40f)</p>
+        <div>
+          <small><b>Protanopia:</b></small>
+          <div class="color protanopia" style="background:#c0a510;"></div>
+        </div>
+        <div>
+          <small><b>Deuteranopia:</b></small>
+          <div class="color deuteranopia" style="background:#c0a510;"></div>
+        </div>
+        <div>
+          <small><b>Tritanopia:</b></small>
+          <div class="color tritanopia" style="background:#f1c40f;"></div>
+        </div>
+      </div>
+
+      <div class="color-box">
+        <div class="color" style="background: #8e44ad;"></div>
+        <p>Roxo (#8e44ad)</p>
+        <div>
+          <small><b>Protanopia:</b></small>
+          <div class="color protanopia" style="background:#76447a;"></div>
+        </div>
+        <div>
+          <small><b>Deuteranopia:</b></small>
+                    <div class="color deuteranopia" style="background:#76447a;"></div>
+        </div>
+        <div>
+          <small><b>Tritanopia:</b></small>
+          <div class="color tritanopia" style="background:#9462ac;"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <style>
+      .color-box {
+        width: 180px;
+        background: #ecf0f1;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .color {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto 8px;
+        border-radius: 8px;
+        border: 1.5px solid #bdc3c7;
+      }
+      small {
+        font-weight: 600;
+        color: #34495e;
+      }
+      .color + div {
+        margin-bottom: 10px;
+      }
+    </style>
+  </section>
+
+  <section id="imagem">
+    <!-- Conteúdo da correção de imagem vai aqui -->
+  </section>
+
+  <footer>
+    Protótipo educacional — não substitui diagnóstico ou tratamento profissional.
+  </footer>
+</main>
+
+<script>
+  const tabs = document.querySelectorAll('nav button');
+  const sections = document.querySelectorAll('section');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      sections.forEach(sec => sec.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  const btnResultado = document.getElementById('btnResultado');
+  const resultado = document.getElementById('resultado');
+
+  btnResultado.addEventListener('click', () => {
+    const respostas = {
+      q1: document.getElementById('q1').value,
+      q2: document.getElementById('q2').value,
+      q3: document.getElementById('q3').value
+    };
+
+    if (!respostas.q1 || !respostas.q2 || !respostas.q3) {
+      resultado.textContent = 'Por favor, responda todas as perguntas.';
+      return;
+    }
+
+    // Respostas corretas (visão normal)
+    const corretas = { q1: '12', q2: '6', q3: '26' };
+
+    // Análise simples:
+    // Se errou 2 ou mais, sugere tipo de daltonismo com base na resposta errada principal
+    let erros = 0;
+    let sugestao = 'Não identificado';
+
+    for (let key in respostas) {
+      if (respostas[key] !== corretas[key]) erros++;
+    }
+
+    if (erros === 0) {
+      resultado.textContent = 'Sua visão de cores parece normal.';
+      return;
+    }
+
+    // Simplificação do diagnóstico:
+    // Se a pessoa responde 8 ou 29 na q1 = Protanopia (problema com vermelho)
+    // Se a pessoa responde 15 na q2 = Deuteranopia (problema com verde)
+    // Se a pessoa responde 42 na q3 = Tritanopia (problema com azul)
+
+    if (respostas.q1 === '8' || respostas.q1 === '29') {
+      sugestao = 'Protanopia (problemas com vermelho)';
+    } else if (respostas.q2 === '15') {
+      sugestao = 'Deuteranopia (problemas com verde)';
+    } else if (respostas.q3 === '42') {
+      sugestao = 'Tritanopia (problemas com azul)';
+    } else {
+      sugestao = 'Tipo de daltonismo não claramente identificado.';
+    }
+
+    resultado.textContent = `Possível diagnóstico: ${sugestao}. Consulte um especialista para confirmação.`;
+  });
+</script>
+</body>
+</html>
